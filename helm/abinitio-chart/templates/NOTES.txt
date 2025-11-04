@@ -1,0 +1,5 @@
+Thank you for installing the abinitio-chart.
+
+Your SparkApplication will be created in the current namespace. To run the pipeline:
+1. Edit values.yaml to set the image repository and tag.
+2. kubectl apply -f <generated-spark-application.yaml> (or use helm install)

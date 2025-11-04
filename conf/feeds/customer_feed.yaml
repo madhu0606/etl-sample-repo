@@ -1,0 +1,19 @@
+feed:
+  name: customer_feed
+  description: "Customer feed - SQL Server source -> Nessie Iceberg"
+  source:
+    type: jdbc
+    name: customers_src
+    url: "jdbc:sqlserver://sqlserver:1433;database=crm"
+    table: "dbo.customers"
+    user: "${DB_USER}"
+    password: "${DB_PASS}"
+    driver: "com.microsoft.sqlserver.jdbc.SQLServerDriver"
+    options:
+      fetchsize: 10000
+
+  targets:
+    - name: customer_iceberg
+      type: iceberg
+      table: "nessie_catalog.db.customers"
+      mode: overwrite

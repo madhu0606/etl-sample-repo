@@ -1,0 +1,26 @@
+replicaCount: 1
+
+image:
+  repository: your-registry/abinitio-starter
+  tag: latest
+  pullPolicy: IfNotPresent
+
+pipeline:
+  file: customer_pipeline.yaml
+  confConfigMap: abinitio-config
+
+sparkApplication:
+  name: customer-pipeline
+  sparkVersion: "3.3.2"
+  driver:
+    cores: 1
+    memory: "4g"
+  executor:
+    cores: 2
+    instances: 3
+    memory: "8g"
+
+resources: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

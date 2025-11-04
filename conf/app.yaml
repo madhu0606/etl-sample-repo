@@ -1,0 +1,17 @@
+app:
+  name: abinitio-replacement
+  env: dev
+
+spark:
+  config:
+    spark.sql.adaptive.enabled: true
+    spark.sql.shuffle.partitions: 400
+    spark.default.parallelism: 400
+
+metadata:
+  endpoint: "http://metadata.svc:8080"
+
+nessie:
+  catalog_name: "nessie_catalog"
+  uri: "http://nessie-api:19120/api/v1"
+  warehouse: "s3://lakehouse/iceberg-warehouse"

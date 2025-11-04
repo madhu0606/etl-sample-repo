@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.pipeline.confConfigMap }}
+data:
+  app.yaml: |
+{{ (.Files.Get "conf/app.yaml") | indent 4 }}

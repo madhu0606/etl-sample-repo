@@ -1,0 +1,27 @@
+{{- $vals := .Values -}}
+apiVersion: sparkoperator.k8s.io/v1beta2
+kind: SparkApplication
+metadata:
+  name: {{ $vals.sparkApplication.name }}-{{ .Release.Name }}
+spec:
+  type: Python
+  pythonVersion: "3"
+  mode: cluster
+  image: "{{ $vals.image.repository }}:{{ $vals.image.tag }}"
+  mainApplicationFile: local:///app/jobs/run_pipeline.py
+  sparkVersion: "{{ $vals.sparkApplication.sparkVersion }}"
+  restartPolicy:
+    type: OnFailure
+  driver:
+    cores: {{ $vals.sparkApplication.driver.cores }}
+    memory: "{{ $vals.sparkApplication.driver.memory }}"
+  executor:
+    cores: {{ $vals.sparkApplication.executor.cores }}
+    instances: {{ $vals.sparkApplication.executor.instances }}
+    memory: "{{ $vals.sparkApplication.executor.memory }}"
+  deps: {}
+  dynamicAllocation:
+    enabled: false
+  sparkConf:
+    "spark.kubernetes.driverEnv.PIPELINE_FILE": "{{ $vals.pipeline.file }}"
+    "spark.kubernetes.driverEnv.ABINITIO_CONF_CONFIGMAP": "{{ $vals.pipeline.confConfigMap }}"

@@ -1,0 +1,18 @@
+pipeline:
+  name: customer_pipeline
+  feed_ref: feeds/customer_feed.yaml
+  steps:
+    - name: extract_customers
+      type: JdbcExtractor
+      ref: source
+
+    - name: apply_sql_rules
+      type: SqlTransform
+      params:
+        sql_file: business_rules/customer_rules.sql
+        validate: true
+        sample_size: 5000
+
+    - name: write_customers
+      type: IcebergLoader
+      ref: targets.customer_iceberg

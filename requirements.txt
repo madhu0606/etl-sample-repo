@@ -1,0 +1,5 @@
+pyspark==3.3.2
+dependency-injector==4.40.0
+pyyaml
+duckdb
+pytest
